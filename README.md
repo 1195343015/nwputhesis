@@ -49,10 +49,6 @@ Fork 仓库后 Clone 到本地获取模板。字体自动检测，Windows 用户
 
 <img src="content/figures/QQ交流群.png" width="200">
 
-## 推荐项目
-
-[awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing) | [AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs)
-
 ## 许可证
 
 本项目的硕博格式基于 [Yet-Another-LaTeX-Template-for-NPU-Thesis](https://github.com/NWPUMetaphysicsOffice/Yet-Another-LaTeX-Template-for-NPU-Thesis) 修改，本科格式参考了 [LaTeX-Template-For-NPU-Thesis](https://github.com/polossk/LaTeX-Template-For-NPU-Thesis)、[LaTeX-NewTemplate-For-NPU-undergraduate-Thesis](https://github.com/jialinlvcn/LaTeX-NewTemplate-For-NPU-undergraduate-Thesis) 和 [NWPU-Thesis-Template](https://github.com/lihanshu/NWPU-Thesis-Template)，整体实现参考了 [thuthesis](https://github.com/tuna/thuthesis)。
