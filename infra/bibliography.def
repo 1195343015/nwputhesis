@@ -475,4 +475,64 @@
     \end{refsection}
     \end{accomplishments}
 }
+%%-----------------------------------------------------------------------------%
+%% 成果页「手动模式」：条目不走 bib，直接书写，编号 [1][2]… 连续，
+%% 排版复用参考文献的编号标签、缩进与间距设置，与 bib 模式视觉一致。
+%% 用法：
+%%   \begin{manualaccomplishments}
+%%       \pubitem{第一条成果……}
+%%       \pubitem{第二条成果……}
+%%   \end{manualaccomplishments}
+%% 说明：手动模式与 bib 模式（\addpub + \printaccomplishments）二选一，不混用。
+%%-----------------------------------------------------------------------------%
+\newcounter{nwpu@acp@cnt}
+% 将当前计数器值渲染为成果条目编号（与 bib 条目同款标签）
+\cs_new_protected:Npn \nwpu@acp@label: {%
+    \mkgbnumlabel{\arabic{nwpu@acp@cnt}}%
+}
+\NewDocumentEnvironment{manualaccomplishments}{}{%
+    \begin{accomplishments}%
+    \setcounter{nwpu@acp@cnt}{0}%
+    \setlength{\bibitemsep}{\nwpuBibItemSep}%
+    \str_if_eq:VnTF \l__nwpu_bibindent_tl { hanging }{%
+        % hanging 模式：使用悬挂缩进列表
+        \begin{list}{\nwpu@acp@label:}{%
+            \setlength{\labelwidth}{\l__nwpu_bib_firstline_reserve_dim}%
+            \setlength{\labelsep}{\nwpuBibLabelNumberGap}%
+            \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+            \setlength{\itemsep}{\bibitemsep}%
+            \setlength{\parsep}{0pt}%
+            \setlength{\topsep}{0pt}%
+            \renewcommand*{\makelabel}[1]{##1\hfil}%
+        }%
+    }{%
+        % firstline / none 模式：与参考文献一致的段落式排版
+        \begingroup%
+        \setlength{\parindent}{\nwpuBibParIndent}%
+        \setlength{\emergencystretch}{\nwpuBibEmergencyStretch}%
+        \sloppy%
+    }%
+}{%
+    \str_if_eq:VnTF \l__nwpu_bibindent_tl { hanging }{%
+        \end{list}%
+    }{%
+        \endgroup%
+    }%
+    \end{accomplishments}%
+}
+\NewDocumentCommand{\pubitem}{m}{%
+    \refstepcounter{nwpu@acp@cnt}%
+    \str_if_eq:VnTF \l__nwpu_bibindent_tl { hanging }{%
+        \item #1%
+    }{%
+        \addvspace{\bibitemsep}%
+        \noindent%
+        \str_case:Vn \l__nwpu_bibindent_tl {%
+            { firstline } { \hspace*{\l__nwpu_bib_firstline_indent_dim} }%
+            { none }      { \hspace*{0pt} }%
+        }%
+        \nwpu@acp@label:\hspace{\nwpuBibLabelNumberGap}#1%
+        \par%
+    }%
+}
 \ExplSyntaxOff
