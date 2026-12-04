@@ -82,6 +82,12 @@ jobs:
       matrix:
         os: [macos-latest, windows-latest]
         texlive_version: [2025, 2026]
+        exclude:
+          # TeX Live 2026 macOS 版 biber 捆绑的 libperl.dylib 按 macOS 27.0 构建，
+          # 比 macos-latest runner 系统更新，biber 启动即崩溃（dyld: Symbol not found: _dup3）。
+          # 属上游打包问题，与本仓库代码无关；待 TeX Live 修复或 runner 镜像更新后移除此排除项。
+          - os: macos-latest
+            texlive_version: 2026
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
