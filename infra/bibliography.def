@@ -110,9 +110,9 @@
   }
 \DeclareFieldFormat[patent]{title}{#1}
 \DeclareFieldFormat[patent]{number}{\nwpuPatentNumberAllowBreaks{#1}}
-\renewcommand*{\multiciterangedelim}{\textasciitilde}
+\renewcommand*{\multiciterangedelim}{\nwpu_if_bachelor:TF{\textasciitilde}{-}}
 \renewcommand*{\multicitesubentryrangedelim}{\multiciterangedelim}
-\renewcommand*{\superciterangedelim}{\textasciitilde}
+\renewcommand*{\superciterangedelim}{\multiciterangedelim}
 \renewcommand*{\supercitesubentryrangedelim}{\superciterangedelim}
 \renewbibmacro*{title}{%
 \ifboolexpr{%
